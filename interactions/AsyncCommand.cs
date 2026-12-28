@@ -22,7 +22,7 @@ public interface IAsyncCommand<in T> : IAsyncExecutable<T, bool> {
 /// Default asynchronous command implementation backed by a registered handler.
 /// </summary>
 /// <typeparam name="T">Type of the command input.</typeparam>
-public sealed class AsyncCommand<T> : AsyncHandleable<T, Unit>, IAsyncCommand<T> {
+public class AsyncCommand<T> : AsyncHandleable<T, Unit>, IAsyncCommand<T> {
 
   public ValueTask<bool> Execute(T input, CancellationToken token = default) {
     if (token.IsCancellationRequested)

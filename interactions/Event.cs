@@ -24,7 +24,7 @@ public interface IEvent<T> : IExecutable<T, Unit>, ISubscribable<T> {
 /// Default event implementation backed by a publishing handler and a subscriber collection.
 /// </summary>
 /// <typeparam name="T">Type of the published value.</typeparam>
-public sealed class Event<T> : Handleable<Publishing<T>, Unit>, IEvent<T> {
+public class Event<T> : Handleable<Publishing<T>, Unit>, IEvent<T> {
 
   private readonly List<ISubscriber<T>> _subscribers = [];
   private readonly object _lock = new();

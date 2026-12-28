@@ -23,7 +23,7 @@ public interface IQuery<in T1, out T2> : IExecutable<T1, T2> {
 /// </summary>
 /// <typeparam name="T1">Type of the query input.</typeparam>
 /// <typeparam name="T2">Type of the query result.</typeparam>
-public sealed class Query<T1, T2> : Handleable<T1, T2>, IQuery<T1, T2> {
+public class Query<T1, T2> : Handleable<T1, T2>, IQuery<T1, T2> {
 
   public T2 Send(T1 input) {
     Handler<T1, T2> handler = Handler;

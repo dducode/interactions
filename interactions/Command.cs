@@ -21,7 +21,7 @@ public interface ICommand<in T> : IExecutable<T, bool> {
 /// Default command implementation backed by a registered handler.
 /// </summary>
 /// <typeparam name="T">Type of the command input.</typeparam>
-public sealed class Command<T> : Handleable<T, Unit>, ICommand<T> {
+public class Command<T> : Handleable<T, Unit>, ICommand<T> {
 
   public bool Execute(T input) {
     Handler<T, Unit> handler = Handler;
