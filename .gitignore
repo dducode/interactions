@@ -1,0 +1,15 @@
+# .NET build output
+[Bb]in/
+[Oo]bj/
+/artifacts/
+TestResults/
+*.nupkg
+*.snupkg
+
+# Rider and Visual Studio
+.idea/
+.vs/
+_ReSharper.Caches/
+*.user
+*.suo
+*.iml

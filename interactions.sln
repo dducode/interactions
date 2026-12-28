@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "interactions", "interactions\interactions.csproj", "{D8FB87AD-D8D5-4E73-A5FA-E3364EC45F9F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "interactions.tests", "interactions.tests\interactions.tests.csproj", "{89EFA6DF-7532-499A-81E6-071F4EF2C390}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D8FB87AD-D8D5-4E73-A5FA-E3364EC45F9F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D8FB87AD-D8D5-4E73-A5FA-E3364EC45F9F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D8FB87AD-D8D5-4E73-A5FA-E3364EC45F9F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D8FB87AD-D8D5-4E73-A5FA-E3364EC45F9F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{89EFA6DF-7532-499A-81E6-071F4EF2C390}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{89EFA6DF-7532-499A-81E6-071F4EF2C390}.Release|Any CPU.Build.0 = Release|Any CPU
+		{89EFA6DF-7532-499A-81E6-071F4EF2C390}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{89EFA6DF-7532-499A-81E6-071F4EF2C390}.Debug|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+EndGlobal
