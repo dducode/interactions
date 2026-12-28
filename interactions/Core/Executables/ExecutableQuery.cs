@@ -2,12 +2,10 @@ using Executables;
 
 namespace Interactions.Core.Executables;
 
-internal sealed class ExecutableQuery<T1, T2>(IExecutable<T1, T2> inner) : IQuery<T1, T2>, IExecutor<T1, T2> {
-
-  private readonly IExecutor<T1, T2> _inner = inner.GetExecutor();
+internal sealed class ExecutableQuery<T1, T2>(IExecutor<T1, T2> inner) : IQuery<T1, T2>, IExecutor<T1, T2> {
 
   public T2 Send(T1 input) {
-    return _inner.Execute(input);
+    return inner.Execute(input);
   }
 
   IExecutor<T1, T2> IExecutable<T1, T2>.GetExecutor() {

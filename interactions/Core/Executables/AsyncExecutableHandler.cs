@@ -2,16 +2,14 @@ using Executables;
 
 namespace Interactions.Core.Executables;
 
-internal sealed class AsyncExecutableHandler<T1, T2>(IAsyncExecutable<T1, T2> executable) : AsyncHandler<T1, T2> {
-
-  private readonly IAsyncExecutor<T1, T2> _executor = executable.GetExecutor();
+internal sealed class AsyncExecutableHandler<T1, T2>(IAsyncExecutor<T1, T2> executor, IDisposable owner = null) : AsyncHandler<T1, T2> {
 
   protected override ValueTask<T2> HandleCore(T1 input, CancellationToken token = default) {
-    return _executor.Execute(input, token);
+    return executor.Execute(input, token);
   }
 
   protected override void DisposeCore() {
-    (executable as IDisposable)?.Dispose();
+    owner?.Dispose();
   }
 
 }

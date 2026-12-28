@@ -46,6 +46,23 @@ publications, a delivery already in progress may have captured the same listener
 The type parameter in `ISubscribable<out T>` is covariant. For example, a listener that accepts
 `ISubscribable<object>` can receive an `ISubscribable<string>`. This conversion applies to reference types.
 
+## Subscribe an existing executor
+
+Use `AsSubscriber()` to pass an `IExecutor<T, Unit>` directly to `Subscribe`. The event
+invokes the executor once for each notification delivered to this subscriber.
+
+```csharp
+using Executables;
+using Interactions;
+using Interactions.Executables;
+
+static IDisposable ConnectDisplay(ISubscribable<int> updates, IExecutor<int, Unit> display)
+    => updates.Subscribe(display.AsSubscriber());
+```
+
+If the display exposes an `IExecutable<int, Unit>`, the same call obtains its executor
+when the subscription is created.
+
 ## What happens on Publish?
 
 1. The event takes a snapshot of its current subscribers. With no subscribers it returns immediately.

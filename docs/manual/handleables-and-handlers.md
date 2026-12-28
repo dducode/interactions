@@ -35,8 +35,13 @@ whether the handler has been disposed.
 
 ## Relationship to Executables
 
-`Handler<TIn, TOut>` is also an `IExecutable<TIn, TOut>`. Executable logic can be turned into a
-handler through `AsHandler(...)` and attached to a handleable without rewriting the implementation.
+`Handler<TIn, TOut>` is also an `IExecutable<TIn, TOut>`. To register an existing
+`IExecutor<TIn, TOut>` as a handler, call `AsHandler()` on the executor. You can also
+call `AsHandler()` directly on an `IExecutable<TIn, TOut>` to obtain its executor automatically.
+The same method on an `IAsyncExecutor<TIn, TOut>` or `IAsyncExecutable<TIn, TOut>` returns
+an [asynchronous handler](sync-and-async.md#register-an-asynchronous-branch).
+For a disposable executable, [choose the overload](lifecycle.md#choose-an-ashandler-overload)
+based on who should dispose the source.
 
 ```csharp
 using Executables;
@@ -45,7 +50,9 @@ using Interactions.Executables;
 
 var query = new Query<string, string>();
 
-using var normalize = Executable.Create((string text) => text.Trim().ToUpperInvariant()).AsHandler();
+IExecutor<string, string> executor =
+    Executable.Create((string text) => text.Trim().ToUpperInvariant()).GetExecutor();
+using var normalize = executor.AsHandler();
 using IDisposable registration = query.Handle(normalize);
 
 Console.WriteLine(query.Send(" a17 ")); // A17

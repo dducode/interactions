@@ -33,6 +33,20 @@ Console.WriteLine(query.Send(7)); // 7
 Invoking a disposed handler throws `HandlerDisposedException`. Disposing a shared handler therefore
 affects every built-in attachment point that still uses it.
 
+### Choose an AsHandler overload
+
+The type of the receiver determines which `AsHandler()` overload C# selects.
+
+| Synchronous receiver | Asynchronous receiver | Effect of disposing the returned handler |
+| --- | --- | --- |
+| `IExecutable<TIn, TOut>` | `IAsyncExecutable<TIn, TOut>` | Also disposes the source executable if it implements `IDisposable`. |
+| `IExecutor<TIn, TOut>` | `IAsyncExecutor<TIn, TOut>` | Leaves the executor available for other callers. Its owner manages its lifetime. |
+| `Handler<TIn, TOut>` | `AsyncHandler<TIn, TOut>` | Disposes the original handler because the method returns the same instance. |
+
+If other callers share a disposable executable, use `executable.GetExecutor().AsHandler()`
+and dispose the executable after the last caller finishes. Disposing only the registration
+returned by `Handle` leaves both the handler and its source available for reuse.
+
 `OnDispose(...)` adds a cleanup callback. `DisposeOnUnhandledException()` returns a wrapper that
 disposes itself and rethrows when an exception escapes. Register the wrapper if that attachment
 should be disconnected on failure.

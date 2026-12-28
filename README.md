@@ -70,7 +70,8 @@ dotnet add reference ../interactions/interactions/interactions.csproj
 - [Core concepts](https://github.com/dducode/interactions/blob/HEAD/docs/manual/core-concepts.md) explains dependency inversion and contract ownership.
 - [Common patterns](https://github.com/dducode/interactions/blob/HEAD/docs/manual/common-patterns.md) connects a query, a command, and an event in a single example.
 - [Manual](https://github.com/dducode/interactions/blob/HEAD/docs/manual/introduction.md) links to the full guide.
-- [Changelog](https://github.com/dducode/interactions/blob/HEAD/changes.md) lists changes in each release.
+- [Integration with Executables](https://github.com/dducode/interactions/blob/HEAD/docs/manual/executables.md#adapt-an-executor) shows how to adapt synchronous and asynchronous executors to interactions.
+- [Changelog](https://github.com/dducode/interactions/blob/HEAD/CHANGES.md) lists changes in each release.
 
 To build the manual and API reference locally, run these commands from the solution directory.
 

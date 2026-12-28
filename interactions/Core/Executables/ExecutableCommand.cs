@@ -2,12 +2,10 @@ using Executables;
 
 namespace Interactions.Core.Executables;
 
-internal sealed class ExecutableCommand<T>(IExecutable<T, bool> inner) : ICommand<T>, IExecutor<T, bool> {
-
-  private readonly IExecutor<T, bool> _inner = inner.GetExecutor();
+internal sealed class ExecutableCommand<T>(IExecutor<T, bool> inner) : ICommand<T>, IExecutor<T, bool> {
 
   public bool Execute(T input) {
-    return _inner.Execute(input);
+    return inner.Execute(input);
   }
 
   IExecutor<T, bool> IExecutable<T, bool>.GetExecutor() {

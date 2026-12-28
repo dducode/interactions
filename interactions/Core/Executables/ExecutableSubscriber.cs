@@ -3,12 +3,10 @@ using Interactions.Subscribers;
 
 namespace Interactions.Core.Executables;
 
-internal sealed class ExecutableSubscriber<T>(IExecutable<T, Unit> inner) : ISubscriber<T>, IExecutor<T, Unit> {
-
-  private readonly IExecutor<T, Unit> _inner = inner.GetExecutor();
+internal sealed class ExecutableSubscriber<T>(IExecutor<T, Unit> inner) : ISubscriber<T>, IExecutor<T, Unit> {
 
   public void Receive(T input) {
-    _inner.Execute(input);
+    inner.Execute(input);
   }
 
   IExecutor<T, Unit> IExecutable<T, Unit>.GetExecutor() {
